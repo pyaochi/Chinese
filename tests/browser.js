@@ -47,6 +47,31 @@ async function validateSite(){
   setMode(false)
   check(!guided&&$('char-info').textContent.includes('háng'),'Free writing context')
   fits('pad')
+  pad('山',10)
+  setMode(false)
+  const canvas=$('paper'), rect=canvas.getBoundingClientRect()
+  // Replay pointer input without requiring a physical pointer for capture.
+  canvas.setPointerCapture=()=>{}
+  function draw(points){
+    points.forEach(([x,y],i)=>{
+      const type=i===0?'pointerdown':i===points.length-1?'pointerup':'pointermove'
+      canvas.dispatchEvent(new PointerEvent(type,{pointerId:1,clientX:rect.left+x*rect.width/1024,clientY:rect.top+y*rect.height/1024}))
+    })
+  }
+  draw([...median()].reverse())
+  check(!ink.length&&$('pad-tip').textContent.includes('Reverse'),'Free write: reversed stroke')
+  draw(currentData().medians[1].map(([x,y])=>[x,900-y]))
+  check(!ink.length,'Free write: wrong order')
+  for(let i=0;i<3;i++)draw(median())
+  draw([[0,0],[100,100]])
+  check(ink.length===3&&$('stroke-info').textContent.includes('Complete'),'Free write: completion')
+  document.querySelector('[onclick^="ink.pop"]').click()
+  check(ink.length===2,'Free write: undo')
+  draw(median())
+  check(ink.length===3,'Free write: retry')
+  pad('溼',10)
+  draw([[10,10],[100,100]])
+  check(ink.length===1&&$('pad-tip').textContent.includes('No stroke data'),'Unguided form')
   for(const [char,data] of Object.entries(strokes)){
     for(const points of data.medians){
       check(follows(points,points)&&!follows([...points].reverse(),points),`Direction: ${char}`)

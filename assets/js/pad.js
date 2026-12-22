@@ -46,7 +46,7 @@ function pad(text='',origin=null){
   return [(e.clientX-r.left)*1024/r.width,(e.clientY-r.top)*1024/r.height]
  }
  paper.onpointerdown=e=>{
-  if(activePen!=null||e.button!==0||guided&&ink.length>=currentData().strokes.length)return
+   if(activePen!=null||e.button!==0||ink.length>=currentData()?.strokes.length)return
   activePen=e.pointerId
   paper.setPointerCapture(activePen)
   draft=[point(e)]
@@ -61,11 +61,14 @@ function pad(text='',origin=null){
   if(activePen!==e.pointerId)return
   draft.push(point(e))
   activePen=null
-  const ok=!guided||follows(draft,median())
+   const target=currentData()?median():null
+   const ok=!target||follows(draft,target)
+   const reversed=!ok&&follows([...draft].reverse(),target)
   if(ok)ink.push(draft)
   draft=null
   paintPad()
-  if(!ok)$('pad-tip').textContent='Try again. Start at the red dot and follow the arrow.'
+   if(!ok)$('pad-tip').textContent=guided?'Try again. Start at the red dot and follow the arrow.':
+    reversed?'Reverse direction and try this stroke again.':'Try this stroke again. Check its order, position and shape.'
  }
  paper.onlostpointercapture=e=>{
   if(activePen===e.pointerId){activePen=null;draft=null;paintPad()}
@@ -207,6 +210,9 @@ function paintPad(){
   }
  }else ink.forEach(p=>line(p,'#203c34',29))
  if(draft)line(draft,'#203c34',29)
- $('stroke-info').textContent=guided?(n==total?`✓ Complete · ${total} strokes`:`Stroke ${n+1} of ${total}`):`${n} strokes written`
- $('pad-tip').textContent=guided?(n==total?'Well done! Try free writing from memory.':'Start at the red dot. Draw toward the arrow.'):data?'Write from memory with your finger, pen or mouse.':'Free writing only. This form has no stroke guide.'
+  $('stroke-info').textContent=data?(n===total?`✓ Complete · ${total} strokes`:`Stroke ${n+1} of ${total}`):`${n} strokes written`
+  $('pad-tip').textContent=!data?'Practice only. No stroke data available for validation.':
+   guided?(n===total?'Well done! Try free writing from memory.':'Start at the red dot. Draw toward the arrow.'):
+   n===total?'Well done! All strokes passed in order.':
+   n?'Correct! Write the next stroke.':'Write from memory. Each stroke is checked in order.'
 }
