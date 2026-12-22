@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210">
+<defs><g id="roof"><path fill="#455658" d="M-16 -18H16Q26 -5 50 -6L56 -12Q52 2 28 5H-28Q-52 2 -56 -12L-50 -6Q-26 -5 -16 -18"/><path d="M-27 4H27V25H-27Z" fill="#805543"/><path d="M-19 6H-10V20H-19ZM-5 6H5V20H-5ZM10 6H19V20H10Z" fill="#ddd3ba"/><path d="M-34 21H34" stroke="#404b46" stroke-width="4"/></g></defs>
+<circle cx="126" cy="85" r="36" fill="#db795b"/>
+<g transform="translate(83 69)" opacity=".9"><path d="M0 -42L4 -17L25 0H-25L-4 -17" fill="#384846"/><use href="#roof" transform="scale(.61)"/><use href="#roof" transform="translate(0 24) scale(.71)"/><use href="#roof" transform="translate(0 52) scale(.83)"/><use href="#roof" transform="translate(0 82)"/><use href="#roof" transform="translate(0 119) scale(1.21)"/></g>
+<path fill="#728986" d="M0 210L21 195L45 191L53 184L62 189L83 188L102 174L122 169L143 172L180 144V210"/>
+</svg>

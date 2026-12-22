@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210">
+<defs>
+<linearGradient id="g"><stop stop-color="#304c32"/><stop offset=".5" stop-color="#769062"/><stop offset="1" stop-color="#44694a"/></linearGradient>
+<g id="stem" fill="url(#g)">
+<path id="part" d="M-5 0Q-3 29 -6 58Q0 56 6 58Q4 27 5 0Z"/>
+<use href="#part" y="59"/><use href="#part" y="118"/><use href="#part" y="177"/><use href="#part" y="236"/>
+</g>
+<path id="leaf" d="M0 0Q-27 -4 -54 34Q-19 7 0 0"/>
+<g id="spray" fill="#38604b">
+<path d="M0 0Q-24 -35 -89 -32M-33 -25L-69 -6M-45 -28L-66 -48" stroke="#3d5c42" stroke-width="2" fill="none"/>
+<use href="#leaf" x="-73" y="-32"/><use href="#leaf" transform="translate(-80 -32) rotate(26)"/><use href="#leaf" transform="translate(-62 -10) rotate(-20)"/><use href="#leaf" transform="translate(-59 -13) rotate(-43)"/><use href="#leaf" transform="translate(-48 -28) rotate(50)"/><use href="#leaf" transform="translate(-64 -46) rotate(63)"/><use href="#leaf" transform="translate(-21 -17) rotate(-54)"/>
+</g></defs>
+<g opacity=".48"><use href="#stem" transform="translate(55 -40) rotate(-19)"/><use href="#spray" transform="translate(99 82) scale(.75) rotate(-12)"/></g>
+<use href="#stem" transform="translate(160 -41) rotate(9)"/><use href="#spray" transform="translate(143 79) rotate(17)"/><use href="#spray" transform="translate(134 136) rotate(-30)"/><use href="#spray" transform="translate(118 195) scale(-.8 .8) rotate(40)"/>
+</svg>

@@ -1,0 +1,16 @@
+# Local tooling and downloaded source material
+__pycache__/
+*.py[cod]
+.venv/
+tools/.sources/
+*.cookies
+.env
+.env.*
+
+# Editor and OS state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

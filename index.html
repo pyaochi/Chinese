@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandarin Garden · Learn Mandarin</title>
+<meta name="description" content="Practice Traditional Chinese with guided Mandarin lessons, flashcards, pronunciation, handwriting and TOCFL and HSKK practice exams.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23bd392b'/%3E%3Ctext x='4' y='31' font-size='32' fill='white'%3E文%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header><div class="wrap">
+ <a href="#" class="brand"><b lang="zh">文</b>Mandarin Garden</a>
+ <nav><a href="#" class="active">Home</a><a href="#lessons">Lessons</a><button onclick="deck()">Flashcards</button><button onclick="pad()">Writing Pad</button><button onclick="exams()">Mock Exams</button></nav>
+ <button class="outline progress" onclick="stats()"><i data-icon="chart"></i>My Progress</button>
+</div></header>
+<main>
+<section class="hero">
+ <div class="wrap">
+ <div class="intro">
+ <h1>Learn Mandarin,<br><em>step by step.</em></h1>
+ <p>Learn Mandarin from A1 to C2 with guided lessons,<br class="wide"> interactive flashcards, and exam practice.</p>
+ <div class="actions"><button class="primary" onclick="resumeLesson()">Start learning<i data-icon="arrow"></i></button><button class="outline" onclick="deck()"><i data-icon="cards"></i>Flashcards</button></div>
+ </div>
+ <button id="fan" aria-label="Practice character flashcards" onclick="deck(true)"></button>
+ </div>
+</section>
+<section id="lessons" class="wrap">
+ <div class="row"><h2>Learning path</h2><div id="meter"></div></div>
+ <div id="levels"></div>
+ <div id="workbook" class="row"></div>
+ <div id="grid"></div>
+</section>
+<section class="wrap" id="tests"><h2>Mock exams</h2><div id="exams"></div></section>
+</main>
+<footer>
+ <div class="wrap">
+  <p>Designed and developed with AI assistance through OpenCode. Created to make learning Mandarin simple, interactive, and accessible to everyone.</p>
+  <small>Prompted by <strong>PyaoChi</strong> · Made in <time datetime="2026">2026</time></small>
+ </div>
+</footer>
+<dialog aria-label="Mandarin practice"><button class="close" aria-label="Close" onclick="modal.close()">×</button><div id="panel"></div></dialog>
+<script src="data/course/course.js"></script>
+<script src="data/reference/glossary.js"></script>
+<script src="assets/js/study.js"></script>
+<script src="data/course/practice.js"></script>
+<script src="data/course/advanced.js"></script>
+<script src="data/reference/reference.js"></script>
+<script src="assets/js/learning.js"></script>
+<script src="data/audio/clips.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="data/reference/characters.js"></script>
+<script src="data/audio/syllables.js"></script>
+<script src="assets/js/pad.js"></script>
+</body></html>

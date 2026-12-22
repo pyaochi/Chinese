@@ -1,0 +1,11 @@
+* text=auto
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.mp3 binary
+*.webp binary
+*.ttf binary
+licenses/* -text
+data/reference/*.js linguist-generated=true
+data/audio/*.js linguist-generated=true
